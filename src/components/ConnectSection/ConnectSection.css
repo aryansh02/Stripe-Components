@@ -1,0 +1,313 @@
+.connect-section {
+  padding: 120px 0 130px;
+  background:
+    radial-gradient(900px 600px at 50% 30%, rgba(99,91,255,0.08), transparent 70%),
+    linear-gradient(180deg, #07142c 0%, #06132a 100%);
+  overflow: hidden;
+}
+
+.connect-section__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.connect-section__intro {
+  max-width: 760px;
+  color: rgba(255,255,255,0.65);
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0 0 56px;
+}
+
+.connect-section__introStrong {
+  color: rgba(255,255,255,0.92);
+}
+
+.connect-diagram {
+  position: relative;
+  width: calc(100% + 64px);
+  margin-left: -32px;
+  height: 500px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.connect-diagram__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background:
+    radial-gradient(700px 420px at 50% 45%, rgba(99,91,255,0.12), transparent 65%),
+    radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: auto, 14px 14px;
+}
+
+.connect-diagram__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.c-line {
+  fill: none;
+  stroke: rgba(150,170,255,0.45);
+  stroke-width: 2;
+  stroke-dasharray: 4 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tray {
+  position: absolute;
+  top: 88px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  height: 48px;
+  border-radius: 6px;
+  background: rgb(18, 32, 84);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+.tray__slot {
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.tray__item {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  background-color: rgb(44, 36, 132);
+  color: rgb(242, 247, 254);
+  box-shadow: rgba(3, 3, 39, 0.25) 0px 14.088px 21.132px -14.088px, rgba(0, 0, 0, 0.1) 0px 8.453px 16.906px -8.453px;
+  opacity: 1;
+  scale: 1;
+  transition-duration: 0.5s;
+  transition-property: opacity, scale;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 2;
+}
+
+.tray__item--active,
+.tray__item--inactive {
+  background-color: rgb(44, 36, 132);
+  color: rgb(242, 247, 254);
+}
+
+.node {
+  position: absolute;
+  height: 32px;
+  padding: 6px 16px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgb(242, 247, 254);
+  background-color: rgb(83, 58, 253);
+}
+
+.node--stripe {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  left: 50%;
+  top: 220px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: #ffffff;
+  background-image: linear-gradient(
+    288.31deg,
+    rgb(13, 23, 56) -6.87%,
+    rgb(64, 50, 200) 105.95%
+  );
+}
+
+.node--sdk { top: 185px; left: 400px; width: auto; }
+.node--event { top: 185px; right: 350px; width: auto; }
+.node--data { top: 250px; right: 360px; width: auto; }
+.node--market { top: 250px; left: 320px; width: auto; }
+.node--orch { top: 320px; left: 50%; transform: translateX(-50%); width: auto; }
+
+.psp-row {
+  position: absolute;
+  top: 424px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+}
+
+.psp {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  background-color: rgb(44, 36, 132);
+  color: rgb(242, 247, 254);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 6px 16px;
+  opacity: 1;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.icons {
+  position: absolute;
+  left: 95px;
+  top: 205px;
+  display: grid;
+  grid-template-columns: 40px 40px 40px;
+  grid-template-rows: 40.5px 40.5px;
+  column-gap: 8px;
+  row-gap: 8px;
+  padding: 8px;
+  width: 152px;
+  height: 105px;
+  background-color: rgb(18, 32, 84);
+  border-radius: 6px;
+}
+
+.icons__col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.icons__slot--ghost {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  border: 2px dashed rgba(99,91,255,0.25);
+  background: rgba(99,91,255,0.08);
+}
+
+.icons__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 60px);
+  grid-template-rows: repeat(2, 60px);
+  gap: 14px;
+}
+
+.icons__tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.icons__tile--blue { background: #1aa4ff; color: white; }
+.icons__tile--white { background: #f6f8ff; color: #0b1b3a; }
+.icons__tile--red { background: #ff3b30; color: white; }
+
+.snowflake {
+  position: absolute;
+  right: 85px;
+  top: 240px;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #5bc1ff 0%, #3ea6ff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-container {
+  width: 40px;
+  height: 40px;
+  perspective: 800px;
+}
+
+.flip-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flip-inner.is-flipped {
+  transform: rotateX(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-front {
+  transform: rotateX(0deg);
+}
+
+.flip-back {
+  transform: rotateX(180deg);
+}
+
+.tray-flip {
+  position: relative;
+  display: inline-block;
+  height: 32px;
+  perspective: 800px;
+}
+
+.tray-flip__sizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.tray-flip .flip-inner {
+  position: absolute;
+  inset: 0;
+}
+
+.psp-flip {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  perspective: 800px;
+}
+
+.psp-flip__sizer {
+  width: 40px;
+  height: 40px;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.psp-flip .flip-inner {
+  position: absolute;
+  inset: 0;
+}

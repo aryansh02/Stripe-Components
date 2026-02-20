@@ -1,0 +1,198 @@
+.backbone-section {
+  position: relative;
+  padding: 140px 0;
+  background: #f6f9fc;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.backbone-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.backbone-section__container {
+  max-width: 1264px;
+  margin: 0 auto;
+  padding: 0 32px;
+  text-align: center;
+}
+
+.backbone-section__heading {
+  align-self: center;
+  box-sizing: border-box;
+  color: rgb(6, 27, 49);
+  display: block;
+  font-family: sohne-var, "SF Pro Display", sans-serif;
+  font-feature-settings: "ss01";
+  font-size: 56px;
+  font-weight: 400;
+  letter-spacing: -1.4px;
+  line-height: 60px;
+  margin: 0 auto 80px auto;
+  max-width: 700px;
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+}
+
+.backbone-section__divider {
+  display: none;
+}
+
+.backbone-section__grid {
+  align-items: start;
+  box-sizing: border-box;
+  column-gap: 16px;
+  display: grid;
+  font-family: sohne-var, "SF Pro Display", sans-serif;
+  font-feature-settings: "ss01";
+  grid-template-columns: repeat(12, 1fr);
+  margin: 0 -15px;
+  padding: 40px 0;
+  row-gap: 16px;
+  text-rendering: optimizelegibility;
+  -webkit-font-smoothing: antialiased;
+  border-top: 1px solid rgba(0, 0, 0, 0);
+  border-bottom: 1px solid rgba(0, 0, 0, 0);
+  transition: border-color 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.backbone-section__item {
+  grid-column: span 3;
+  min-height: 120px;        
+  padding: 16px 16px; 
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 8px;
+  text-align: center;
+  position: relative;
+  outline: none;
+}
+
+.backbone-section__item::before,
+.backbone-section__item::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  opacity: 0;
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition:
+    opacity 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0),
+    rgba(185, 88, 255, 0.9),
+    rgba(0, 0, 0, 0)
+  );
+}
+
+.backbone-section__item::before {
+  top: -14px;
+}
+
+.backbone-section__item::after {
+  bottom: -14px;
+}
+
+.backbone-section__item h3 {
+  margin: 0;
+  font-family: sohne-var, "SF Pro Display", sans-serif;
+  font-feature-settings: "ss01";
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -1.4px;
+  line-height: 1;
+  color: rgb(125, 133, 150);
+  -webkit-font-smoothing: antialiased;
+  transition:
+    color 260ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    font-weight 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.backbone-section__item p {
+  margin: 0;
+  font-family: sohne-var, "SF Pro Display", sans-serif;
+  font-feature-settings: "ss01";
+  font-size: 18px;
+  line-height: 1.35;
+  color: rgb(125, 133, 150);
+  -webkit-font-smoothing: antialiased;
+  transition: color 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.backbone-section__item:hover::before,
+.backbone-section__item:hover::after,
+.backbone-section__item.is-active::before,
+.backbone-section__item.is-active::after,
+.backbone-section__item:focus-visible::before,
+.backbone-section__item:focus-visible::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.backbone-section__item:hover h3,
+.backbone-section__item.is-active h3,
+.backbone-section__item:focus-visible h3 {
+  color: rgb(6, 27, 49);
+  font-weight: 500;  
+}
+
+.backbone-section__item:hover p,
+.backbone-section__item.is-active p,
+.backbone-section__item:focus-visible p {
+  color: rgb(6, 27, 49);
+  font-weight: 500;  
+}
+
+@media (max-width: 900px) {
+  .backbone-section__heading {
+    font-size: 44px;
+    line-height: 46px;
+    letter-spacing: -1.1px;
+    max-width: 520px;
+  }
+
+  .backbone-section__grid {
+    grid-template-columns: repeat(6, 1fr);
+    margin: 0;
+  }
+
+  .backbone-section__item {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 600px) {
+  .backbone-section__container {
+    padding: 0 20px;
+  }
+
+  .backbone-section__grid {
+    grid-template-columns: 1fr;
+    margin: 0;
+  }
+
+  .backbone-section__item {
+    grid-column: auto;
+  }
+
+  .backbone-section__item h3 {
+    font-size: 44px;
+    letter-spacing: -1.1px;
+  }
+
+  .backbone-section__item p {
+    font-size: 18px;
+  }
+}
